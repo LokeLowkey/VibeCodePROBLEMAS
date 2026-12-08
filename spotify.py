@@ -2,7 +2,7 @@
 # SPOTIFY ADMIN PANEL v0.1 (UNSTABLE)
 # Skriven av: Linus (på semester)
 # ==========================================
-
+#rad 80 fortsätt
 # --- TESTDATA ---
 användare = ["Janne", "Linus", "Sara", "Alex"]
 användar_åldrar = [27, 24, 19, 31]
@@ -25,13 +25,17 @@ rabattkoder = {
 }
 
 def validera_ny_användare(namn, ålder):
-    # TODO: Kasta ValueError om namn är tomt eller ålder < 13
+    if not namn or not namn.strip():
+        raise ValueError("Namnet kan inte vara tomt!")
+    if ålder < 13:
+        raise ValueError("Åldern får inte vara mindre än 13.")
     användare.append(namn)
     användar_åldrar.append(ålder)
 
 def beräkna_royalty(antal_spelningar, antal_artister, år):
-    # TODO: Spotify grundades 2006 - använd assert eller raise för årtal < 2006!
-    # TODO: Kan ge ZeroDivisionError om antal_artister är 0
+    assert år >= 2006, "Spotify grundades 2006, ogiltigt årtal"
+    if antal_artister == 0:
+        raise ZeroDivisionError("Du kan inte dela pengarna med 0!")
     total_pott = antal_spelningar * 0.04
     return total_pott / antal_artister
 
@@ -39,26 +43,42 @@ def visa_användare():
     print("\n--- Registrerade användare ---")
     for i in range(len(användare)):
         print(f"{i}: {användare[i]}")
+    try:
+        val = int(input("Välj index för att se ålder: "))
+        if val < 0:
+            raise ValueError("Du kan inte välja ett negativt index.")
         
-    val = int(input("Välj index för att se ålder: "))
-    # Tänk på att negativa tal som -1 fungerar i Python-listor men borde stoppas!
-    print(f"{användare[val]} är {användar_åldrar[val]} år gammal.")
+        print(f"{användare[val]} är {användar_åldrar[val]} år gammal.")
+    except ValueError:
+        print("Fel, skriv ett heltal tack.")
+    except IndexError:
+        print("Ogiltigt index, använd någon av dem i listan.")
 
 def skapa_användare():
-    namn = input("Ange namn på ny användare: ")
-    ålder = int(input("Ange ålder: "))
-    validera_ny_användare(namn, ålder)
-    print(f"Användaren {namn} har lagts till!")
+    try:
+        namn = input("Ange namn på ny användare: ")
+        ålder = int(input("Ange ålder: "))
+        validera_ny_användare(namn, ålder)
+        print(f"Användaren {namn} har lagts till!")
+    except ValueError:
+        print("Kunde inte skapa användare - skriv åldern med heltal och över 13.")
 
 def lägg_till_i_spellista():
     print("\n--- Tillgängliga låtar ---")
     for i in range(len(låtar)):
         print(f"{i}: {låtar[i]} ({låt_längder[i]} sek)")
+    
+    try:
+        val = int(input("Välj låtnummer att lägga till: "))
+        if val < 0:
+            raise IndexError("Det kan inte vara ett negativt index.")
         
-    val = int(input("Välj låtnummer att lägga till: "))
-    min_spellista.append(låtar[val])
-    min_spellista_längder.append(låt_längder[val])
-    print(f"La till '{låtar[val]}' i din spellista.")
+        min_spellista.append(låtar[val])
+        min_spellista_längder.append(låt_längder[val])
+        print(f"La till '{låtar[val]}' i din spellista.")
+    except ValueError:
+        print("Fel, skriv ett heltal tack.")
+        #fortsätt här noob
 
 def visa_spellista():
     print("\n--- Din spellista ---")
