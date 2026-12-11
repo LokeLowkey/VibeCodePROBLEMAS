@@ -50,7 +50,7 @@ def visa_användare():
         
         print(f"{användare[val]} är {användar_åldrar[val]} år gammal.")
     except ValueError:
-        print("Fel, skriv ett heltal tack.")
+        print("Fel, skriv ett positivt heltal tack.")
     except IndexError:
         print("Ogiltigt index, använd någon av dem i listan.")
 
@@ -61,7 +61,7 @@ def skapa_användare():
         validera_ny_användare(namn, ålder)
         print(f"Användaren {namn} har lagts till!")
     except ValueError:
-        print("Kunde inte skapa användare - skriv åldern med heltal och över 13.")
+        print("Kunde inte skapa användare - skriv åldern med heltal och över 13, samt gör ditt användarnamn minst 1 bokstav långt.")
 
 def lägg_till_i_spellista():
     print("\n--- Tillgängliga låtar ---")
@@ -78,22 +78,26 @@ def lägg_till_i_spellista():
         print(f"La till '{låtar[val]}' i din spellista.")
     except ValueError:
         print("Fel, skriv ett heltal tack.")
-        #fortsätt här noob
+    except IndexError:
+        print("Skriv en av index-siffrorna bredvid låtarna.")
 
 def visa_spellista():
     print("\n--- Din spellista ---")
     for i in range(len(min_spellista)):
         print(f"- {min_spellista[i]} ({min_spellista_längder[i]} sek)")
         
-    # Kraschar med ZeroDivisionError om spellistan är tom!
-    snitt = sum(min_spellista_längder) / len(min_spellista_längder)
-    print(f"Totalt {len(min_spellista)} låtar. Snittlängd: {snitt:.1f} sekunder.")
+    try:
+        snitt = sum(min_spellista_längder) / len(min_spellista_längder)
+        print(f"Totalt {len(min_spellista)} låtar. Snittlängd: {snitt:.1f} sekunder.")
+    except ZeroDivisionError:
+        print("Din spellista kan inte vara tom.")
 
 def skapa_ny_låt():
     titel = input("Ange artist och låttitel: ")
     sekunder = int(input("Ange längd i sekunder: "))
+    if sekunder <= 0:
+        raise ValueError("Sekunder kan inte vara 0 eller negativt noob")
     
-    # TODO: Kasta ValueError om sekunder är 0 eller negativt!
     låtar.append(titel)
     låt_längder.append(sekunder)
     print("Låten sparades!")
@@ -102,17 +106,23 @@ def köpa_premium():
     pris = 119
     kod = input("Ange rabattkod (t.ex. STUDENT eller INGEN): ").upper()
     
-    # Kraschar med KeyError om koden inte finns
-    slutpris = pris * rabattkoder[kod]
-    print(f"Ditt pris för Spotify Premium blir: {slutpris:.2f} kr/mån.")
+    try:
+        slutpris = pris * rabattkoder[kod]
+        print(f"Ditt pris för Spotify Premium blir: {slutpris:.2f} kr/mån.")
+    except KeyError:
+        print("Den rabattkoden finns inte!")
 
 def hantera_royalty():
-    spelningar = int(input("Antal spelningar: "))
-    artister = int(input("Antal artister som delar på låten: "))
-    år = int(input("Vilket år gäller utbetalningen? "))
+    try:
+        spelningar = int(input("Antal spelningar: "))
+        artister = int(input("Antal artister som delar på låten: "))
+        år = int(input("Vilket år gäller utbetalningen? "))
     
-    summa = beräkna_royalty(spelningar, artister, år)
-    print(f"Utbetalning per artist: {summa:.2f} kr")
+        summa = beräkna_royalty(spelningar, artister, år)
+        print(f"Utbetalning per artist: {summa:.2f} kr")
+    except ValueError:
+        print("Använd heltal.")
+    
 
 def main():
     while True:
