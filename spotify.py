@@ -93,14 +93,19 @@ def visa_spellista():
         print("Din spellista kan inte vara tom.")
 
 def skapa_ny_låt():
-    titel = input("Ange artist och låttitel: ")
-    sekunder = int(input("Ange längd i sekunder: "))
-    if sekunder <= 0:
-        raise ValueError("Sekunder kan inte vara 0 eller negativt noob")
-    
-    låtar.append(titel)
-    låt_längder.append(sekunder)
-    print("Låten sparades!")
+    try:
+        titel = input("Ange artist och låttitel: ")
+        if not titel or not titel.strip():
+            raise ValueError("Låttiteln kan inte vara tom")
+        sekunder = int(input("Ange längd i sekunder: "))
+        if sekunder <= 0:
+            raise ValueError("Sekunder kan inte vara 0 eller negativt noob")
+        
+        låtar.append(titel)
+        låt_längder.append(sekunder)
+        print("Låten sparades!")
+    except ValueError:
+        print("Ogiltig inmatning, kontrollera att låttiteln inte är tom och att antal sekunder är ett positivt heltal.")
 
 def köpa_premium():
     pris = 119
@@ -122,6 +127,10 @@ def hantera_royalty():
         print(f"Utbetalning per artist: {summa:.2f} kr")
     except ValueError:
         print("Använd heltal.")
+    except ZeroDivisionError:
+        print("Du kan inte dela pengarna med 0!")
+    except AssertionError:
+        print("Spotify grundades 2006, ogiltigt årtal.")
     
 
 def main():
@@ -153,9 +162,12 @@ def main():
         elif val == "7":
             hantera_royalty()
         elif val == "0":
-            print("Stänger ner systemet. Bra jobbat!")
-            break
+                print("Stänger ner systemet. Bra jobbat!")
+                break
         else:
             print("Ogiltigt menyval, försök igen.")
 
-main()
+try:
+    main()
+except KeyboardInterrupt:
+    print("Ha en fortsatt bra dag!")
